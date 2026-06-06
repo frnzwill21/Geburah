@@ -44,7 +44,7 @@ fun MainScreen(
     Scaffold(
         containerColor = DeepBlack,
         topBar = {
-            Column {
+            Column(modifier = Modifier.statusBarsPadding()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
