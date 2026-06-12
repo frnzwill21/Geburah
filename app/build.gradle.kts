@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
@@ -103,4 +105,9 @@ dependencies {
 
   // Coil
   implementation(libs.coil.compose)
+}
+
+tasks.withType<KaptWithoutKotlincTask>().configureEach {
+    kaptProcessJvmArgs.add("-Dorg.sqlite.tmpdir=D:/Z-Fold/Projects/Android/Geburah/.gradle_home/tmp")
+    kaptProcessJvmArgs.add("-Djava.io.tmpdir=D:/Z-Fold/Projects/Android/Geburah/.gradle_home/tmp")
 }

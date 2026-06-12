@@ -44,8 +44,14 @@ class DownloadRepository(private val downloadDao: DownloadDao) {
 
         val json = Json { ignoreUnknownKeys = true }
         
-        // Ensure base URL ends with a slash
-        val formattedUrl = if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/"
+        // Ensure base URL starts with http:// or https://, and ends with a slash
+        var formattedUrl = baseUrl.trim()
+        if (!formattedUrl.startsWith("http://") && !formattedUrl.startsWith("https://")) {
+            formattedUrl = "https://$formattedUrl"
+        }
+        if (!formattedUrl.endsWith("/")) {
+            formattedUrl = "$formattedUrl/"
+        }
 
         return Retrofit.Builder()
             .baseUrl(formattedUrl)
